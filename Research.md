@@ -43,7 +43,7 @@ scoped = new GlideSysAttachment().getContentStream('<attachment_sys_id>')
 ### PushbackInputStream
 For faster file processing a JavaScript implementation of a PushbackInputStream (allows to putback bytes back to the stream).
 This allows read the stream block wise, check if the multipart boundary is contained. If so processing can be stopped and the bytes which have belong to the next multipart element can be put back to the stream.\
-Without this stream type, the processing speed is greatly reduced: 40.000 ms (+/- 150ms) - independent of the Stream and Buffer Size
+Without this stream type, the processing speed would be huge: 40.000 ms (+/- 150ms) - independent of the Stream and Buffer Size
 
 ### Conclusion
 ServiceNow provides not scoped binary processing. Even with the global API it is limited and several workarounds (most significantly BufferedInputStream) are used to provide finally provide a working streaming API.
