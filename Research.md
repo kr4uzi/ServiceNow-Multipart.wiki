@@ -24,13 +24,21 @@ Testing results for processing a 2.3 MB file:
 
 | InputStream | Buffer Size | Time (ms) |
 | --- | --- | --- |
-| Buffered | 1024 | 7732 |
-| Buffered | 2048 | 7523 |
-| Buffered | 4096* | 7409 |
-| Buffered | 8192 | 7485 |
-| ByteArray | 2.3MB | 17467 |
+| Buffered (scoped) | 1024 | 7607 |
+| Buffered (scoped) | 2048 | 7559 |
+| Buffered (scoped) | 4096* | 7558 |
+| Buffered (scoped) | 8192 | 7563 |
+| Buffered (scoped) | 16384 | 7642 |
+| Buffered (global) | 1024 | 7478 |
+| Buffered (global) | 2048 | 7515 |
+| Buffered (global) | 4096* | 7558 |
+| Buffered (global) | 8192 | 7554 |
+| Buffered (global) | 16384 | 7645 |
+| ByteArray | 2.3MB | 9539 |
 
-(*) this is the default configuration
+(*) this is the default configuration\
+global = new GlideSysAttachmentInputStream('<attachment_sys_id>')\
+scoped = new GlideSysAttachment().getContentStream('<attachment_sys_id>')
 
 ### PushbackInputStream
 For faster file processing a JavaScript implementation of a PushbackInputStream (allows to putback bytes back to the stream).
